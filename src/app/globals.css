@@ -261,3 +261,107 @@ button {
     animation: none !important;
   }
 }
+
+/* ========================================
+   Player Profile
+======================================== */
+
+/* Profile avatar */
+
+.pm-avatar {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #087599;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Self-assessment reference guide */
+
+.pm-rating-guide {
+    padding: 1rem;
+    border: 1px solid #C9BCA7;
+    border-radius: 0.75rem;
+    background-color: #EBE0CE;
+}
+
+/* Dynamic rating preview */
+
+.pm-rating-preview {
+    background-color: #EBE0CE;
+    border: 1px solid #C9BCA7;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
+
+/* DUPR rating scale */
+
+.pm-rating-scale {
+    position: relative;
+    height: 10px;
+    margin-top: 2rem;
+    border-radius: 999px;
+
+    background: linear-gradient(
+        to right,
+        #D5A17D 0%,
+        #D5A17D 16.6667%,
+        #087599 16.6667%,
+        #087599 33.3333%,
+        #B84912 33.3333%,
+        #B84912 50%,
+        #DDA00D 50%,
+        #DDA00D 100%
+    );
+}
+
+/* Rating position indicator */
+
+.pm-rating-marker {
+    position: absolute;
+    top: -14px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 9px solid #34322E;
+    transform: translateX(-50%);
+    transition: left 0.2s ease;
+}
+
+/* Form feedback */
+
+.pm-form-error {
+    color: #922B21;
+    background-color: #F8E4DF;
+    border: 1px solid #D8A39B;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.pm-form-success {
+    color: #365B36;
+    background-color: #E5EDDF;
+    border: 1px solid #A8B99B;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+/* Disabled submit buttons */
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pm-rating-marker {
+        transition: none;
+    }
+}

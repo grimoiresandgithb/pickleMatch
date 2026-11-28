@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import { signOut } from "next-auth/react";
+import { signOut } from "@/auth";
 import type { UserRole } from "@/types/user";
 
 interface ProtectedNavbarProps {
