@@ -365,3 +365,306 @@ button {
         transition: none;
     }
 }
+
+/* ========================================
+   Player Availability
+======================================== */
+
+/* Availability duration preview */
+
+.pm-availability-duration {
+    background-color: #EBE0CE;
+    border: 1px solid #C9BCA7;
+    border-radius: 0.75rem;
+    padding: 0.875rem 1rem;
+    color: #34322E;
+}
+
+/* Weekly schedule day */
+
+.pm-availability-day {
+    padding-top: 1rem;
+    border-top: 1px solid #C9BCA7;
+}
+
+.pm-availability-day h3 {
+    font-size: 1.125rem;
+}
+
+/* Individual availability window */
+
+.pm-availability-slot {
+    background-color: #E1EAE6;
+    border: 1px solid #C1D5D2;
+    border-radius: 0.75rem;
+    padding: 1rem;
+    color: #075E78;
+}
+
+/* Highlight the window being edited */
+
+.pm-availability-slot-editing {
+    border-color: #087599;
+    outline: 1px solid #087599;
+}
+
+/* Edit and remove controls */
+
+.pm-slot-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem 0.875rem;
+    min-height: 44px;
+    border: 1px solid #087599;
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: #075E78;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.pm-slot-action:hover {
+    background-color: #CCDCD8;
+}
+
+.pm-slot-remove {
+    border-color: #B77E72;
+    color: #922B21;
+}
+
+.pm-slot-remove:hover {
+    background-color: #F8E4DF;
+}
+
+/* Inline delete confirmation */
+
+.pm-delete-confirmation {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #D8A39B;
+    border-radius: 0.5rem;
+    background-color: #F8E4DF;
+    color: #922B21;
+}
+
+.pm-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.5rem;
+    background-color: #922B21;
+    color: #FFFFFF;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pm-delete-button:hover {
+    background-color: #75221A;
+}
+
+/* Empty schedule */
+
+.pm-availability-empty {
+    background-color: #EBE0CE;
+    border: 1px dashed #C9BCA7;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+/* Recurring availability reminder */
+
+.pm-availability-note {
+    border-left: 4px solid #DDA00D;
+    padding: 0.75rem 1rem;
+}
+
+/* Accessibility */
+
+.pm-slot-action:focus-visible,
+.pm-delete-button:focus-visible {
+    outline: 3px solid #087599;
+    outline-offset: 3px;
+}
+
+.pm-slot-action:disabled,
+.pm-delete-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pm-slot-action {
+        transition: none;
+    }
+}
+
+/* ========================================
+   Weekly Availability Timeline
+======================================== */
+
+/* Responsive timeline container */
+
+.pm-timeline-scroll {
+    overflow-x: auto;
+    padding: 0.5rem 0.25rem 0.75rem;
+}
+
+.pm-weekly-timeline {
+    min-width: 540px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/* Daily timeline rows */
+
+.pm-timeline-row {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding-right: 14px;
+}
+
+/* Time axis */
+
+.pm-timeline-axis {
+    position: relative;
+    height: 26px;
+}
+
+.pm-timeline-hour {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 0.7rem;
+    color: #71685D;
+}
+
+/* Day labels */
+
+.pm-timeline-day {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #34322E;
+}
+
+/* Empty availability track */
+
+.pm-timeline-track {
+    position: relative;
+    height: 38px;
+    background-color: #EBE0CE;
+    border-radius: 6px;
+}
+
+/* Vertical hour markers */
+
+.pm-timeline-gridline {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: #C9BCA7;
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Clickable availability blocks */
+
+.pm-timeline-block {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #087599;
+    color: #FFFFFF;
+
+    border: 1px solid #F8F2E7;
+    border-radius: 5px;
+
+    cursor: pointer;
+    overflow: hidden;
+
+    font-size: 0.7rem;
+    font-weight: 600;
+
+    transition: background-color 0.15s ease;
+}
+
+.pm-timeline-block span {
+    padding: 0 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pm-timeline-block:hover {
+    background-color: #075E78;
+}
+
+/* Selected availability block */
+
+.pm-timeline-block-selected {
+    background-color: #B84912;
+    outline: 2px solid #B84912;
+    outline-offset: 2px;
+    z-index: 2;
+}
+
+/* Keyboard accessibility */
+
+.pm-timeline-block:focus-visible {
+    outline: 3px solid #34322E;
+    outline-offset: 2px;
+    z-index: 3;
+}
+
+.pm-timeline-scroll:focus-visible {
+    outline: 2px solid #087599;
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+.pm-timeline-block:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Timeline legend */
+
+.pm-timeline-legend-available,
+.pm-timeline-legend-unavailable {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.pm-timeline-legend-available {
+    background-color: #087599;
+}
+
+.pm-timeline-legend-unavailable {
+    background-color: #EBE0CE;
+    border: 1px solid #C9BCA7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pm-timeline-block {
+        transition: none;
+    }
+}
