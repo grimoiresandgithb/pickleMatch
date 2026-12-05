@@ -1,27 +1,27 @@
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
-import type { UserRole } from "@/types/user";
 
-export async function getCurrentUser() {
+import type {
+    CurrentUser,
+    UserRole,
+} from "@/types/user";
+
+// Retrieve the authenticated user and their application role
+export async function getCurrentUser(): Promise<CurrentUser | null> {
     const supabase = await createClient();
 
-    // Retrieve a verified Supabase user
     const {
         data: { user },
         error: authError,
     } = await supabase.auth.getUser();
 
+    // No authenticated user
     if (authError || !user) {
-        console.error(
-            "Supabase authentication failed:",
-            authError?.message ?? "No authenticated user"
-        );
-
         return null;
     }
 
-    // Retrieve the user's current role
-    const { data: roleData, error: roleError } = 
+    // Retrieve the user's assigned role
+    const { data: roleData, error: roleError } =
         await supabase
             .from("user_roles")
             .select("role")
@@ -29,14 +29,17 @@ export async function getCurrentUser() {
             .single();
 
     if (roleError || !roleData) {
-        console.error(
-            "Role lookup failed:",
-            roleError?.message ?? "No role found"
-        );
+        if (roleError) {
+            console.error(
+                "Role lookup failed:",
+                roleError.message
+            );
+        }
 
         return null;
     }
 
+    // Validate the assigned role
     if (
         roleData.role !== "player" &&
         roleData.role !== "admin"
@@ -44,9 +47,10 @@ export async function getCurrentUser() {
         return null;
     }
 
-    const name = 
+    // Retrieve the user's display name
+    const name =
         typeof user.user_metadata?.name === "string"
-            ? user.user_metadata.name 
+            ? user.user_metadata.name
             : user.email ?? "Player";
 
     return {
@@ -57,18 +61,24 @@ export async function getCurrentUser() {
     };
 }
 
-export async function requireUser() {
+// Require an authenticated user
+export async function requireUser(): Promise<CurrentUser> {
     const user = await getCurrentUser();
 
-    if (!user) redirect("/login");
+    if (!user) {
+        redirect("/login");
+    }
 
     return user;
 }
 
-export async function requireAdmin() {
+// Require an administrator
+export async function requireAdmin(): Promise<CurrentUser> {
     const user = await requireUser();
 
-    if (user.role !== "admin") redirect("/dashboard");
+    if (user.role !== "admin") {
+        redirect("/dashboard");
+    }
 
     return user;
 }
