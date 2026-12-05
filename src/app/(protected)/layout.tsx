@@ -1,9 +1,9 @@
 import { requireUser } from "@/lib/authorization";
 import ProtectedNavbar from "@/components/ProtectedNavBar";
 import Footer from "@/components/Footer";
-import { use } from "react";
 
-export default async function ProtextedLayout({
+
+export default async function ProtectedLayout({
     children,
 }: {
     children: React.ReactNode;

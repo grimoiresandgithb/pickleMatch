@@ -1,35 +1,30 @@
 import { NextResponse } from "next/server";
-import { ObjectId } from "mongodb";
 import { getCurrentUser } from "@/lib/authorization";
-import { getProfilesCollection, ensureProfileIndexes } from "@/lib/profiles";
+import { getPlayerProfile, savePlayerProfile } from "@/lib/profiles";
 import { isValidRating } from "@/lib/ratings";
 
-export const runTime = "nodejs";
+export const runtime = "nodejs";
 
 // Retrieve the current player's profile
 export async function GET() {
     try {
         const user = await getCurrentUser();
 
-        // Require authentication 
+        // Require authentication
         if (!user) {
             return NextResponse.json(
-                { message: "You must be logged in." },
+                { message: "You must be logged in."},
                 { status: 401 }
             );
         }
 
-        const profiles = await getProfilesCollection();
-
-        const profile = await profiles.findOne({
-            userId: new ObjectId(user.id)
-        });
+        const profile = await getPlayerProfile(user.id);
 
         return NextResponse.json({
             success: true,
-            profile: profile    
+            profile: profile
                 ? {
-                    id: profile._id.toString(),
+                    id: profile.id,
                     displayName: profile.displayName,
                     bio: profile.bio,
                     skillRating: profile.skillRating,
@@ -55,17 +50,18 @@ export async function PUT(request: Request) {
     try {
         const user = await getCurrentUser();
 
-        // Require authentication 
-        if (!user) { 
+        // Require authentication
+        if (!user) {
             return NextResponse.json(
-                { message: "You must be logged in."},
+                { message: "You must be logged in." },
                 { status: 401 }
             );
         }
 
         // Read submitted information
-        const body = await request.json().catch(() => null);
-
+        const body = await request.json()
+            .catch(() => null);
+        
         // Validate field types
         if (
             !body ||
@@ -78,7 +74,7 @@ export async function PUT(request: Request) {
             )
         ) {
             return NextResponse.json(
-                { message: "Invalid profile information."},
+                { message: "Invalid profile information" },
                 { status: 400 }
             );
         }
@@ -91,12 +87,10 @@ export async function PUT(request: Request) {
         // Validate display name
         if (
             displayName.length < 2 ||
-            displayName.length > 100 
+            displayName.length > 100
         ) {
             return NextResponse.json(
-                {
-                    message: "Display name must be between 2 and 100 characters.",
-                },
+                { message: "Display must be between 2 and 100 characters." },
                 { status: 400 }
             );
         }
@@ -104,44 +98,23 @@ export async function PUT(request: Request) {
         // Validate bio
         if (bio.length > 500) {
             return NextResponse.json(
-            { message: "Your bio cannot exceed 500 characters."},
-            { status: 400 }
-        );
+                { message: "Your bio cannot exceed 500 characters.", },
+                { status: 400 }
+            );
         }
 
         // Validate skill rating using DUPR scale
         if (!isValidRating(skillRating)) {
             return NextResponse.json(
-                { message: "Skill rating must be between 2.000 and 8.000, with up to three decimal places."},
+                { message: "Skill rating must be between 2.000 and 8.000, with up to three decimal places.",},
                 { status: 400 }
             );
         }
 
-        // Connect to profiles collection 
-        await ensureProfileIndexes();
-        const profiles = await getProfilesCollection();
-
-        const userId = new ObjectId(user.id);
-        const now = new Date();
-
-        // Create or update the profile
-        await profiles.updateOne(
-            { userId },
-            {
-                $set: {
-                    displayName,
-                    bio,
-                    skillRating,
-                    ratingSource,
-                    updatedAt: now,
-                },
-                $setOnInsert: {
-                    userId,
-                    createdAt: now,
-                },
-            },
-            { upsert: true }
-        );
+        // Create or update the authenticated user's profile
+        await savePlayerProfile(user.id, {
+            displayName, bio, skillRating, ratingSource,
+        });
 
         return NextResponse.json({
             success: true,

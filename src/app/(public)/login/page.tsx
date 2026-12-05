@@ -1,10 +1,13 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { useRouter } from "next/navigation";
 
 export default function LoginPage() {
+
+    const router = useRouter();
 
     // Form state
     const [email, setEmail] = useState("");
@@ -46,8 +49,8 @@ export default function LoginPage() {
                 );
             }
 
-            // Force a fresh server request
-            window.location.assign("/dashboard");
+            router.replace("/dashboard");
+            router.refresh();
 
         } catch (error) {
             setError(

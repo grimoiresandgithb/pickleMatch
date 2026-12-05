@@ -15,7 +15,7 @@ export default  async function AvailabilityPage() {
             </h1>
 
             <p className="text-muted mt-4 mb-8">
-                Tell us when you're free, and we'll find compatible players who are available at the same time. 
+                Tell us when you&apos;re free, and we&apos;ll find compatible players who are available at the same time. 
             </p>
 
             <AvailabilityManager />

@@ -7,6 +7,29 @@ export type SkillTier =
     | "Advanced"
     | "Elite / Professional";
 
+export const SELF_ASSESSED_LEVELS = [
+    {
+        label: "Novice / Beginner",
+        rating: 2.5,
+        description: "I'm learning the rules, developing my shots and getting comfortable on the court.",
+    },
+    {
+        label: "Intermediate",
+        rating: 3.5,
+        description: "I can rally consistently and understand positioning, scoring, and basic strategy.",
+    },
+    {
+        label: "Advanced",
+        rating: 4.5,
+        description: "I have reliable shots, good placement, and confidence in competitive games.",
+    },
+    {
+        label: "Elite / Professional",
+        rating: 5.5,
+        description: "I play at a highly competitive or tournament level.",
+    },
+] as const;
+
 export function isValidRating(rating: number): boolean {
     return (
         Number.isFinite(rating) &&

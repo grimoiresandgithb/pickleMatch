@@ -2,7 +2,6 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { getUsersCollection } from "./lib/users";
-import { use } from "react";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
 

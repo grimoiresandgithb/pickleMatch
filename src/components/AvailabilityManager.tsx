@@ -11,7 +11,6 @@ import {
     formatTime,
     timeToMinutes,
 } from "@/lib/availability-utils";
-import { clear } from "console";
 
 export default function AvailabilityManager() {
     // Saved availability
@@ -349,7 +348,7 @@ export default function AvailabilityManager() {
                     </h2>
 
                     <p className="text-muted mt-2">
-                        Choose a day and time when you're usually free to play 
+                        Choose a day and time when you&apos;re usually free to play 
                     </p>
                 </div>
 
@@ -522,7 +521,7 @@ export default function AvailabilityManager() {
                 {slots.length === 0 && (
                     <div className="pm-availability-empty">
                         <p className="font-semibold">
-                            Let's make time for pickleball!
+                            Let&apos;s make time for pickleball!
                         </p>
 
                         <p className="text-muted text-sm mt-2">
