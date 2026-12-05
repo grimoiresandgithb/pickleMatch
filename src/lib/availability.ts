@@ -1,17 +1,96 @@
-import { getDatabase } from "./mongodb";
-import type { PlayerAvailability } from "@/types/availability";
+import { createClient } from "./supabase/server";
+import type { AvailabilitySlot, AvailabilityInput, AvailabilityRow } from "@/types/availability";
+import { sortAvailability } from "./availability-utils";
 
-export async function getAvailabilityCollection() {
-    const db = await getDatabase();
-
-    return db.collection<PlayerAvailability>("availability");
+// Convert a database row into our application format
+function mapAvailability(
+    row: AvailabilityRow
+): AvailabilitySlot {
+    return {
+        id: row.id,
+        dayOfWeek: row.day_of_week,
+        startTime: row.start_time.slice(0, 5),
+        endTime: row.end_time.slice(0, 5),
+    };
 }
 
-export async function ensureAvailabilityIndexes() {
-    const availability = await getAvailabilityCollection();
+// Retrieve a player's availability
+export async function getPlayerAvailability(
+    userId: string 
+): Promise<AvailabilitySlot[]> {
+    const supabase = await createClient();
 
-    await availability.createIndex(
-        { userId: 1 },
-        { unique: true }
+    const { data, error } = await supabase
+        .from("availability")
+        .select("*")
+        .eq("user_id", userId)
+        .order("day_of_week")
+        .order("start_time");
+
+    if (error) throw error;
+
+    return sortAvailability(
+        (data as AvailabilityRow[]).map(mapAvailability)
     );
+}
+
+// Create an availability window
+
+export async function createAvailability(
+    userId: string, slot: AvailabilityInput
+): Promise<void> {
+    const supabase = await createClient();
+
+    const { error } = await supabase
+        .from("availability")
+        .insert({
+            user_id: userId,
+            day_of_week: slot.dayOfWeek,
+            start_time: slot.startTime,
+            end_time: slot.endTime,
+        });
+
+    if (error) throw error;
+}
+
+// Update an availability window
+export async function updateAvailability(
+    userId: string, id: string, slot: AvailabilityInput
+): Promise<boolean> {
+    const supabase = await createClient();
+
+    const { data, error } = await supabase
+        .from("availability")
+        .update({
+            day_of_week: slot.dayOfWeek,
+            start_time: slot.startTime,
+            end_time: slot.endTime,
+        })
+        .eq("id", id)
+        .eq("user_id", userId)
+        .select("id")
+        .maybeSingle();
+
+    if (error) throw error;
+
+    return data !== null;
+}
+
+// Delete an availability window
+export async function deleteAvailability (
+    userId: string, id: string 
+): Promise<boolean> {
+    const supabase = await createClient();
+
+    const { data, error } = await supabase
+        .from("availability")
+        .delete()
+        .eq("iq", id)
+        .eq("user_id", userId)
+        .select("id")
+        .maybeSingle();
+
+    if (error) throw error;
+
+    return data !== null;
 }

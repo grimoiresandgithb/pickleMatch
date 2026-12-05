@@ -17,9 +17,9 @@ export default function AvailabilityManager() {
     const [slots, setSlots] = useState<AvailabilitySlot[]>([]);
 
     // Form state
-    const [dayOfWeek, setDayOfWeek] = useState<DayOfWeek>(1);
-    const [startTime, setStartTime] = useState("09:00");
-    const [endTime, setEndTime] = useState("12:00");
+    const [dayOfWeek, setDayOfWeek] = useState<DayOfWeek | "">("");
+    const [startTime, setStartTime] = useState("");
+    const [endTime, setEndTime] = useState("");
 
     // Editing and deletion state
     const [editingId, setEditingId] = useState<string | null>(null);
@@ -71,19 +71,32 @@ export default function AvailabilityManager() {
     );
 
     const selectedSlot = slots.find((slot) => slot.id === selectedId);
+
+    //Check whether the form is complete
+    const isFormComplete =
+        dayOfWeek !== "" &&
+        startTime !== "" &&
+        endTime !== "";
+
     // Validate the current form
-    const validTimeRange = isValidTimeRange(startTime, endTime);
+    const validTimeRange = isFormComplete && isValidTimeRange(startTime, endTime);
     const duration = validTimeRange
         ? getDurationMinutes(startTime, endTime)
         : 0;
-    const candidateSlot: AvailabilitySlot = {
-        id: editingId ?? "",
-        dayOfWeek,
-        startTime,
-        endTime,
-    };
-    const overlapping = validTimeRange && 
-        hasOverlappingSlot(candidateSlot, slots);
+
+    // Only create a candidate when all fiends are filled
+    const candidateSlot: AvailabilitySlot | null =
+        dayOfWeek !== "" && validTimeRange
+            ? {
+                id: editingId ?? "",
+                dayOfWeek,
+                startTime,
+                endTime,
+            }
+            : null;
+
+    // Only check for overlaps when a valid candidate exists
+    const overlapping = candidateSlot !== null && hasOverlappingSlot(candidateSlot, slots);
 
     // Load the player's saved availability
     useEffect(() => {
@@ -137,9 +150,9 @@ export default function AvailabilityManager() {
     // Reset the availability form
     function resetForm() {
         setEditingId(null);
-        setDayOfWeek(1);
-        setStartTime("09:00");
-        setEndTime("12:00");
+        setDayOfWeek("");
+        setStartTime("");
+        setEndTime("");
     }
 
     // Add or update an availability window
@@ -149,6 +162,8 @@ export default function AvailabilityManager() {
         event.preventDefault();
 
         if (saving || loading || loadFailed) return;
+
+        if (!isFormComplete) return;
 
         clearFeedback();
 
@@ -215,6 +230,7 @@ export default function AvailabilityManager() {
         setEditingId(slot.id);
         setDayOfWeek(slot.dayOfWeek);
         setStartTime(slot.endTime);
+        setEndTime(slot.endTime);
 
         formRef.current?.scrollIntoView({ block: "start", });
 
@@ -297,214 +313,7 @@ export default function AvailabilityManager() {
     return (
         <div className="space-y-6">
 
-            {/* Availability statistics */}
-            <div className="grid-grid-cols sm:grid-cols-2 gap-4">
-
-                <div className="pm-card">
-
-                    <p className="text-muted text-sm">
-                        Available days 
-                    </p>
-
-                    <p className="text-3xl font-bold text-primary mt-2">
-                        {availableDays} of 7
-                    </p>
-
-                    <p className="text-muted text-sm mt-1">
-                        Days each week 
-                    </p>
-                </div>
-
-                <div className="pm-card">
-                    
-                    <p className="text-muted text-sm">
-                        Weekly availability
-                    </p>
-
-                    <p className="text-3xl font-bold text-primary mt-2">
-                        {totalHours}h{" "}
-                        {remainingMinutes > 0
-                            ? `${remainingMinutes}m`
-                            : ""}
-                    </p>
-
-                    <p className="text-muted text-sm mt-1">
-                        Time available to play 
-                    </p>
-                </div>
-            </div>
-
-            {/* Add / edit availability form */}
-            <form 
-                ref={formRef}
-                onSubmit={handleSubmit}
-                className="pm-card space-y-6 scroll-mt-6"
-            >
-                <div>
-                    <h2 className="pm-card-title">
-                        {editingId
-                            ? "Edit availability"
-                            : "Add availability"}
-                    </h2>
-
-                    <p className="text-muted mt-2">
-                        Choose a day and time when you&apos;re usually free to play 
-                    </p>
-                </div>
-
-                <fieldset
-                    disabled={saving}
-                    className="min-w-0 space-y-6"
-                >
-                    {/* Day Selection */}
-                    <div>
-                        <label 
-                            htmlFor="dayOfWeek"
-                            className="pm-label"
-                        >
-                            Day of the week 
-                        </label>
-
-                        <select 
-                            ref={dayRef}
-                            id="dayOfWeek"
-                            className="pm-input"
-                            value={dayOfWeek}
-                            onChange={(event) => {
-                                setDayOfWeek(
-                                    Number(event.target.value) as DayOfWeek
-                                );
-                                clearFeedback();
-                            }}
-                        >
-                            {DAYS_OF_WEEK.map((day) => (
-                                <option 
-                                    key={day.value}
-                                    value={day.value}
-                                >
-                                    {day.label}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-
-                    {/* Start and end times */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label 
-                                htmlFor="startTime"
-                                className="pm-label"
-                            >
-                                Start time 
-                            </label>
-
-                            <input 
-                                id="startTime"
-                                type="time"
-                                className="pm-input"
-                                onChange={(event) => {
-                                    setStartTime(event.target.value);
-                                    clearFeedback();
-                                }}
-                                required
-                            />
-                        </div>
-
-                        <div>
-
-                            <label 
-                                htmlFor="endTime"
-                                className="pm-label"
-                            >
-                                End time 
-                            </label>
-
-                            <input 
-                                id="endTime"
-                                type="time"
-                                className="pm-input"
-                                value={endTime}
-                                onChange={(event) => {
-                                    setEndTime(event.target.value);
-                                    clearFeedback();
-                                }}
-                                required
-                            />
-                        </div>
-                    </div>
-
-                    {/* Duration preview */}
-                    {validTimeRange && (
-                        <div className="pm-availability-duration">
-                            <strong>Duration:</strong>{" "}
-                            {Math.floor(duration / 60)}h{" "}
-                            {duration % 60 > 0
-                                ? `${duration % 60}m`
-                                : ""}
-                        </div>
-                    )}
-
-                    {/* Time range validation */}
-                    {!validTimeRange && (
-                        <p className="pm-form-error" role="alert">
-                            Your availability must be at least 30 minutes, with an end time after the start time. 
-                        </p>
-                    )}
-
-                    {/* Overlap validation */}
-                    {overlapping && (
-                        <p className="pm-form-error" role="alert">
-                            This time overlaps with another availability window. Please choose a different time. 
-                        </p>
-                    )}
-                </fieldset>
-
-                {/* Form buttons */}
-                <div className="flex flex-col sm:flex-row gap-3">
-
-                    <button 
-                        type="submit"
-                        className="btn btn-primary flex-1"
-                        disabled={
-                            saving ||
-                            !validTimeRange ||
-                            overlapping
-                        }
-                    >
-                        {saving 
-                            ? "Saving..."
-                            : editingId
-                                ? "Save changes"
-                                : "+ Add availability"}
-                    </button>
-
-                    {editingId && (
-                        <button 
-                            type="button"
-                            className="btn btn-outline"
-                            onClick={handleCancelEdit}
-                            disabled={saving}
-                        >
-                            Cancel 
-                        </button>
-                    )}
-                </div>
-            </form>
-
-            {/* Feedback */}
-            {error && (
-                <div className="pm-form-error" role="alert">
-                    {error}
-                </div>
-            )}
-
-            {success && (
-                <div className="pm-form-success" role="status">
-                    {success}
-                </div>
-            )}
-
-            {/* Weekly schedule */}
+        {/* Weekly schedule */}
             <section className="pm-card space-y-5">
 
                 <div>
@@ -835,6 +644,224 @@ export default function AvailabilityManager() {
                 )}
 
             </section>
+            
+            {/* Add / edit availability form */}
+            <form 
+                ref={formRef}
+                onSubmit={handleSubmit}
+                className="pm-card space-y-6 scroll-mt-6"
+            >
+                <div>
+                    <h2 className="pm-card-title">
+                        {editingId
+                            ? "Edit availability"
+                            : "Add availability"}
+                    </h2>
+
+                    <p className="text-muted mt-2">
+                        Choose a day and time when you&apos;re usually free to play 
+                    </p>
+                </div>
+
+                <fieldset
+                    disabled={saving}
+                    className="min-w-0 space-y-6"
+                >
+                    {/* Day Selection */}
+                    <div>
+                        <label 
+                            htmlFor="dayOfWeek"
+                            className="pm-label"
+                        >
+                            Day of the week 
+                        </label>
+
+                        <select 
+                            ref={dayRef}
+                            id="dayOfWeek"
+                            className="pm-input"
+                            value={dayOfWeek}
+                            onChange={(event) => {
+                                setDayOfWeek(
+                                    event.target.value === ""
+                                        ? ""
+                                        : Number(event.target.value) as DayOfWeek
+                                );
+
+                                clearFeedback();
+                            }}
+                            required
+                        >
+                            <option value="" disabled>
+                                Select a day
+                            </option>
+
+                            {DAYS_OF_WEEK.map((day) => (
+                                <option 
+                                    key={day.value}
+                                    value={day.value}
+                                >
+                                    {day.label}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    {/* Start and end times */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label 
+                                htmlFor="startTime"
+                                className="pm-label"
+                            >
+                                Start time 
+                            </label>
+
+                            <input 
+                                id="startTime"
+                                type="time"
+                                className="pm-input"
+                                value={startTime}
+                                onChange={(event) => {
+                                    setStartTime(event.target.value);
+                                    clearFeedback();
+                                }}
+                                required
+                            />
+                        </div>
+
+                        <div>
+
+                            <label 
+                                htmlFor="endTime"
+                                className="pm-label"
+                            >
+                                End time 
+                            </label>
+
+                            <input 
+                                id="endTime"
+                                type="time"
+                                className="pm-input"
+                                value={endTime}
+                                onChange={(event) => {
+                                    setEndTime(event.target.value);
+                                    clearFeedback();
+                                }}
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    {/* Duration preview */}
+                    {validTimeRange && (
+                        <div className="pm-availability-duration">
+                            <strong>Duration:</strong>{" "}
+                            {Math.floor(duration / 60)}h{" "}
+                            {duration % 60 > 0
+                                ? `${duration % 60}m`
+                                : ""}
+                        </div>
+                    )}
+
+                    {/* Time range validation */}
+                    {isFormComplete && !validTimeRange && (
+                        <p className="pm-form-error" role="alert">
+                            Your availability must be at least 30 minutes, with an end time after the start time. 
+                        </p>
+                    )}
+
+                    {/* Overlap validation */}
+                    {overlapping && (
+                        <p className="pm-form-error" role="alert">
+                            This time overlaps with another availability window. Please choose a different time. 
+                        </p>
+                    )}
+                </fieldset>
+
+                {/* Form buttons */}
+                <div className="flex flex-col sm:flex-row gap-3">
+
+                    <button 
+                        type="submit"
+                        className="btn btn-primary flex-1"
+                        disabled={
+                            saving ||
+                            !isFormComplete ||
+                            !validTimeRange ||
+                            overlapping
+                        }
+                    >
+                        {saving 
+                            ? "Saving..."
+                            : editingId
+                                ? "Save changes"
+                                : "+ Add availability"}
+                    </button>
+
+                    {editingId && (
+                        <button 
+                            type="button"
+                            className="btn btn-outline"
+                            onClick={handleCancelEdit}
+                            disabled={saving}
+                        >
+                            Cancel 
+                        </button>
+                    )}
+                </div>
+            </form>
+
+            {/* Feedback */}
+            {error && (
+                <div className="pm-form-error" role="alert">
+                    {error}
+                </div>
+            )}
+
+            {success && (
+                <div className="pm-form-success" role="status">
+                    {success}
+                </div>
+            )}
+
+            {/* Availability statistics */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div className="pm-card">
+
+                    <p className="text-muted text-sm">
+                        Available days 
+                    </p>
+
+                    <p className="text-3xl font-bold text-primary mt-2">
+                        {availableDays} of 7
+                    </p>
+
+                    <p className="text-muted text-sm mt-1">
+                        Days each week 
+                    </p>
+                </div>
+
+                <div className="pm-card">
+                    
+                    <p className="text-muted text-sm">
+                        Weekly availability
+                    </p>
+
+                    <p className="text-3xl font-bold text-primary mt-2">
+                        {totalHours}h{" "}
+                        {remainingMinutes > 0
+                            ? `${remainingMinutes}m`
+                            : ""}
+                    </p>
+
+                    <p className="text-muted text-sm mt-1">
+                        Time available to play 
+                    </p>
+                </div>
+            </div>
+
 
             {/* Recurring availability information */}
             <div className="pm-availability-note">
