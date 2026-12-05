@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
 
 export default function RegisterPage() {
     const router = useRouter();
@@ -18,47 +19,51 @@ export default function RegisterPage() {
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(
+        event: React.FormEvent<HTMLFormElement>
+    ) {
         event.preventDefault();
+
         setError("");
-
-        // Validate matching passwords
-        if (password !== confirmPassword) {
-            setError("Your passwords do not match.");
-            return;
-        }
-
-        if (password.length < 8) {
-            setError("Your password must be at least 8 characters.");
-            return;
-        }
-
         setLoading(true);
 
         try {
-            const response = await fetch("/api/register", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    name, email, password 
-                }),
-            });
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                setError(
-                    data.message || "Unable to create your account"
-                );
-                return;
+            if (name.trim().length < 2) {
+                throw new Error("Please enter your name.");
             }
 
-            // Redirect to login after successful registration
-            router.push("/login?registered=true");
-        } catch {
-            setError("Something went wrong. Please try again.");
+            if (password.length < 8) {
+                throw new Error("Your password must be at least 8 characters.");
+            }
+
+            const supabase = createClient();
+
+            const { data, error } = 
+                await supabase.auth.signUp({
+                    email: email.trim().toLowerCase(),
+                    password,
+                    options: {
+                        data: {
+                            name: name.trim(),
+                        },
+                    },
+                });
+
+            if (error) throw new Error(error.message);
+            
+            // Supabase automatically signs in users when email confirmation is disabled
+            if (data.session) {
+                router.replace("/dashboard");
+                router.refresh();
+            } else {
+                router.replace("/login?registered=true");
+            }
+        } catch (error) {
+            setError(
+                error instanceof Error 
+                    ? error.message
+                    : "Unable to create your account."
+            );
         } finally {
             setLoading(false);
         }

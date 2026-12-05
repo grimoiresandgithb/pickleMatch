@@ -2,11 +2,9 @@
 
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
+import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
-    const router = useRouter();
 
     // Form state
     const [email, setEmail] = useState("");
@@ -18,30 +16,45 @@ export default function LoginPage() {
     const [showPassword, setShowPassword] = useState(false);
 
     async function handleSubmit(
-        event: FormEvent<HTMLFormElement>
+        event: React.FormEvent<HTMLFormElement>
     ) {
         event.preventDefault();
+
         setError("");
         setLoading(true);
 
         try {
-            const result = await signIn("credentials", {
-                email,
-                password,
-                redirect: false,
-                redirectTo: "/dashboard",
-            });
+            const supabase = createClient();
 
-            if (!result || result.error || !result.ok) {
-                setError("Incorrect email or password.");
-                return;
+            const { data, error } =
+                await supabase.auth.signInWithPassword({
+                    email: email.trim().toLowerCase(),
+                    password,
+                });
+
+            if (error) {
+                console.error("Login failed:", error.message);
+                throw new Error(error.message);
             }
 
-            // Redirect after successful login
-            router.replace("/dashboard");
-            router.refresh();
-        } catch {
-            setError("Something went wrong. Please try again.");
+            console.log("User returned:", !!data.user);
+            console.log("Session returned:", !!data.session);
+
+            if (!data.session) {
+                throw new Error(
+                    "Login succeeded but no session was created."
+                );
+            }
+
+            // Force a fresh server request
+            window.location.assign("/dashboard");
+
+        } catch (error) {
+            setError(
+                error instanceof Error
+                    ? error.message
+                    : "Unable to log in."
+            );
         } finally {
             setLoading(false);
         }

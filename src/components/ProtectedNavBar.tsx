@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "@/components/Logo";
-import { signOut } from "@/auth";
 import type { UserRole } from "@/types/user";
+import { logout } from "@/lib/supabase/actions";
 
 interface ProtectedNavbarProps {
     role: UserRole;
@@ -56,15 +56,7 @@ export default function ProtectedNavbar({
                         </Link>
                     )}
 
-                    <form 
-                        action={async () => {
-                            "use server";
-
-                            await signOut({
-                                redirectTo: "/login",
-                            });
-                        }}
-                    >
+                    <form action={logout}>
                         <button 
                             type="submit"
                             className="btn btn-outline"
