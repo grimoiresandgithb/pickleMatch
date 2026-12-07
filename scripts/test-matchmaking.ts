@@ -4,6 +4,7 @@ import { generateMatchCandidates } from "../src/lib/matchmaking";
 
 import type { MatchPlayer } from "../src/types/match";
 import type { AvailabilitySlot } from "../src/types/availability";
+import type { CourtAvailability } from "@/types/court";
 
 function slot(
     startTime: string,
@@ -166,5 +167,148 @@ assert.equal(
 );
 
 console.log("PASS: Unavailable players excluded");
+
+// Test 10: Court open during shared availability
+const openCourt: CourtAvailability = {
+    dayOfWeek: 1,
+    isOpen: true,
+    startTime: "08:00",
+    endTime: "16:00",
+};
+
+assert.equal(
+    generateMatchCandidates(
+        players,
+        1,
+        openCourt
+    ).length,
+    1
+);
+
+console.log("PASS: Court open during shared availability");
+
+
+// Test 11: Court closed
+const closedCourt: CourtAvailability = {
+    dayOfWeek: 1,
+    isOpen: false,
+    startTime: null,
+    endTime: null,
+};
+
+assert.equal(
+    generateMatchCandidates(
+        players,
+        1,
+        closedCourt
+    ).length,
+    0
+);
+
+console.log("PASS: Closed court prevents matching");
+
+
+// Test 12: Court closes too early
+const earlyClosing: CourtAvailability = {
+    dayOfWeek: 1,
+    isOpen: true,
+    startTime: "08:00",
+    endTime: "11:30",
+};
+
+assert.equal(
+    generateMatchCandidates(
+        players,
+        1,
+        earlyClosing
+    ).length,
+    0
+);
+
+console.log("PASS: Insufficient court availability");
+
+
+// Test 13: Court opens after shared availability
+const lateOpening: CourtAvailability = {
+    dayOfWeek: 1,
+    isOpen: true,
+    startTime: "12:00",
+    endTime: "16:00",
+};
+
+assert.equal(
+    generateMatchCandidates(
+        players,
+        1,
+        lateOpening
+    ).length,
+    0
+);
+
+console.log("PASS: Non-overlapping court hours");
+
+
+// Test 14: Court hours restrict the match time
+const extendedPlayers = players.map(player => ({
+    ...player,
+    availability: [
+        slot("09:00", "14:00"),
+    ],
+}));
+
+const restrictedCourt: CourtAvailability = {
+    dayOfWeek: 1,
+    isOpen: true,
+    startTime: "12:00",
+    endTime: "13:00",
+};
+
+const restrictedMatches = generateMatchCandidates(
+    extendedPlayers,
+    1,
+    restrictedCourt
+);
+
+assert.equal(restrictedMatches.length, 1);
+assert.equal(restrictedMatches[0].startTime, "12:00");
+assert.equal(restrictedMatches[0].endTime, "13:00");
+
+console.log("PASS: Match restricted to court hours");
+
+
+// Test 15: Court hours belong to the wrong weekday
+assert.equal(
+    generateMatchCandidates(
+        players,
+        1,
+        {
+            ...openCourt,
+            dayOfWeek: 2,
+        }
+    ).length,
+    0
+);
+
+console.log("PASS: Court weekday isolation");
+
+
+// Test 16: Opening time is not on a quarter hour
+const irregularOpening: CourtAvailability = {
+    dayOfWeek: 1,
+    isOpen: true,
+    startTime: "10:10",
+    endTime: "11:10",
+};
+
+const irregularMatches = generateMatchCandidates(
+    extendedPlayers,
+    1,
+    irregularOpening
+);
+
+assert.equal(irregularMatches.length, 1);
+assert.equal(irregularMatches[0].startTime, "10:10");
+
+console.log("PASS: Flexible opening times");
 
 console.log("\nAll matchmaking tests passed!");

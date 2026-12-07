@@ -1,35 +1,32 @@
 import { requireAdmin } from "@/lib/authorization";
+import { getCourtAvailability } from "@/lib/court-availability";
+import CourtAvailabilityManager from "@/components/CourtAvailabilityManager";
 
 export default async function AdminPage() {
-    const user = await requireAdmin();
+    
+    await requireAdmin();
+
+    const courtHours = await getCourtAvailability();
 
     return (
-        <section className="max-w-7xl mx-auto px-6 py-12">
-            <p className="eyebrow mb-3">
-                Behind the scenes
-            </p>
+        <div className="mx-auto max-w-5xl space-y-8">
 
-            <h1 className="text-4xl sm:text-5xl">
-                Club management 
-            </h1>
+            <header className="space-y-3">
 
-            <p className="text-muted mt-4">
-                Welcome, {user.name}. Manage your players, matches, and court availability.
-            </p>
-
-            <div className="pm-card mt-8">
-                <h2 className="pm-card-title">
-                    Administrator access 
-                </h2>
-
-                <p className="text-success font-semibold">
-                    You have successfully accessed the administrator dashboard.
+                <p className="eyebrow">
+                    Keep the games going 
                 </p>
 
-                <p className="text-muted mt-2">
-                    Player and match arrangements will appear here as they develop.
+                <h1 className="text-4xl sm:text-5xl font-bold">
+                    Court management.
+                </h1>
+
+                <p className="text-muted">
+                    Organize games, manage your players and keep your court busy.
                 </p>
-            </div>
-        </section>
+            </header>
+
+            <CourtAvailabilityManager initialHours={courtHours} />
+        </div>
     );
 }

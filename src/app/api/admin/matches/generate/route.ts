@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/authorization";
 import { getEligiblePlayers, createProposedMatch } from "@/lib/matches";
 import { generateMatchCandidates } from "@/lib/matchmaking";
+import { getCourtAvailability } from "@/lib/court-availability";
 
 export const runtime = "nodejs";
 
@@ -111,6 +112,19 @@ export async function POST(request: Request) {
 
         const dayOfWeek = getDayOfWeek(date);
 
+        // Retrieve the court's opening hours
+        const courtSchedule = await getCourtAvailability();
+        const courtHours = courtSchedule.find(day => day.dayOfWeek === dayOfWeek);
+
+        // Prevent generation on closed days
+        if (!courtHours?.isOpen) {
+            return NextResponse.json({
+                success: true,
+                match: null,
+                message: "The court is closed on the selected date.",
+            });
+        }
+
         // Retrieve eligible players
         const players = await getEligiblePlayers();
 
@@ -125,13 +139,13 @@ export async function POST(request: Request) {
         }
 
         // Find compatible groups and shared time windows
-        const candidates = generateMatchCandidates(players, dayOfWeek);
+        const candidates = generateMatchCandidates(players, dayOfWeek, courtHours);
 
         if (candidates.length === 0) {
             return NextResponse.json({
                 success: true,
                 match: null,
-                message: "No compatible groups of four players were found for this date.",
+                message: "No compatible groups were found during the court's opening hours.",
             });
         }
 
@@ -161,6 +175,14 @@ export async function POST(request: Request) {
 
                 // Candidate start time has already passed
                 if (code === "P1001") continue;
+
+                // Court hours changed during match generation
+                if (code === "P1004") {
+                    return NextResponse.json(
+                        { message: "Court opening hours have changed. Please try again.",},
+                        { status: 409 }
+                    );
+                }
 
                 // Unexpected database error
                 throw error;

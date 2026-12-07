@@ -931,3 +931,53 @@ button {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+/* ========================================
+   Court Opening Hours
+======================================== */
+
+.pm-court-row {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr) 155px;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pm-court-track {
+    position: relative;
+    height: 1.75rem;
+    background-color: #ebe0ce;
+    border-radius: 0.375rem;
+    overflow: hidden;
+}
+
+.pm-court-block {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background-color: #087599;
+    border-radius: 0.375rem;
+}
+
+.pm-court-edit-day {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #c9bca7;
+}
+
+@media (max-width: 640px) {
+
+    .pm-court-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.5rem;
+    }
+
+    .pm-court-track {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .pm-court-row > span:last-child {
+        text-align: right;
+    }
+
+}

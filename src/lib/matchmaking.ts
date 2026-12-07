@@ -1,5 +1,6 @@
 import type { MatchPlayer, MatchCandidate } from "@/types/match";
 import { timeToMinutes } from "./availability-utils";
+import type { CourtAvailability } from "@/types/court";
 
 export const MATCH_DURATION = 60;
 export const MAX_RATING_SPREAD = 0.5;
@@ -105,10 +106,22 @@ interface TimeWindow {
 
  // Find compatible four-player match candidates
  export function generateMatchCandidates(
-    players: MatchPlayer[], dayOfWeek: number 
+    players: MatchPlayer[], dayOfWeek: number , courtHours?: CourtAvailability
  ): MatchCandidate[] {
     
     const candidates: MatchCandidate[] = [];
+
+    // Do not generate matches on closed days
+    if (courtHours &&
+        (
+            !courtHours.isOpen ||
+            !courtHours.startTime ||
+            !courtHours.endTime ||
+            courtHours.dayOfWeek !== dayOfWeek
+        )
+    ) {
+        return [];
+    }
 
     // Remove duplicate players and empty schedules
     const uniquePlayers = [
@@ -162,7 +175,20 @@ interface TimeWindow {
                             0 
                         ) / 4;
 
-                    const sharedWindows = getSharedAvailability(group, dayOfWeek);
+                    let sharedWindows = getSharedAvailability(group, dayOfWeek);
+
+                    // Restrict matches to the court's opening hours
+                    if (courtHours?.startTime && courtHours?.endTime) {
+
+                        const courtWindow: TimeWindow = {
+                            start: timeToMinutes(courtHours.startTime),
+                            end: timeToMinutes(courtHours.endTime),
+                        };
+
+                        sharedWindows = intersectWindows(
+                            sharedWindows, [courtWindow]
+                        ).filter(window => window.end >= MATCH_DURATION);
+                    }
 
                     // Generate possible 60-minute games
                     for (const window of sharedWindows) {
