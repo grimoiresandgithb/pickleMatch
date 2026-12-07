@@ -65,7 +65,7 @@ export default async function MatchesPage() {
 
                 <p className="text-muted">
                     Good games, great company.
-                    Here&aspo;s what &apos;s coming up.
+                    Here&apos;s what &apos;s coming up.
                 </p>
             </header>
 
@@ -77,7 +77,7 @@ export default async function MatchesPage() {
                 </h2>
 
                 {upcomingMatches.length > 0 ? (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 gap-5">
 
                         {upcomingMatches.map(match => (
                             <MatchCard

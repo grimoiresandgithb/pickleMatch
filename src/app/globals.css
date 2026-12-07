@@ -726,14 +726,11 @@ button {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     flex-shrink: 0;
     min-width: 76px;
     padding: 0.875rem 0.75rem;
-
     background-color: #087599;
-    color: #FFFFFF;
-
+    color: #ffffff;
     border-radius: 0.75rem;
 }
 
@@ -745,13 +742,12 @@ button {
 }
 
 .pm-match-date-day {
-    font-family: var(--font-fraunces), Georgia, serif;
+    font-family: var(--font-fraunces, Georgia), serif;
     font-size: 2.25rem;
     font-weight: 700;
     line-height: 1.2;
     margin: 0.125rem 0;
 }
-
 
 /* Match status labels */
 
@@ -760,46 +756,42 @@ button {
     display: inline-flex;
     align-items: center;
     width: fit-content;
-
     padding: 0.35rem 0.75rem;
-
     font-size: 0.8125rem;
     font-weight: 600;
     line-height: 1.4;
-
     border-radius: 999px;
 }
 
 .pm-match-status-pending,
 .pm-player-response-pending {
-    background-color: #F4E6C9;
+    background-color: #f4e6c9;
     color: #815615;
 }
 
 .pm-match-status-confirmed,
 .pm-player-response-accepted {
-    background-color: #DDEBDD;
-    color: #365B36;
+    background-color: #ddebdd;
+    color: #365b36;
 }
 
 .pm-match-status-needs_attention,
 .pm-player-response-declined {
-    background-color: #F5DFD0;
-    color: #963E18;
+    background-color: #f5dfd0;
+    color: #963e18;
 }
 
 .pm-match-status-cancelled {
-    background-color: #E4DFD6;
-    color: #625B50;
+    background-color: #e4dfd6;
+    color: #625b50;
 }
-
 
 /* Match participant list */
 
 .pm-match-players {
     padding: 1rem 0;
-    border-top: 1px solid #C9BCA7;
-    border-bottom: 1px solid #C9BCA7;
+    border-top: 1px solid #c9bca7;
+    border-bottom: 1px solid #c9bca7;
 }
 
 .pm-match-player {
@@ -807,85 +799,70 @@ button {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
-
     padding: 0.75rem 0;
 }
 
 .pm-match-player + .pm-match-player {
-    border-top: 1px solid #E5DCCD;
+    border-bottom: 1px solid #e5dccd;
 }
 
 .pm-match-avatar {
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 42px;
     height: 42px;
     flex-shrink: 0;
-
-    background-color: #E1EAE6;
+    background-color: #e1eae6;
     color: #087599;
-
     border-radius: 50%;
     font-weight: 700;
 }
-
 
 /* Confirmation progress */
 
 .pm-match-progress {
     width: 100%;
     height: 0.625rem;
-
     overflow: hidden;
-
-    background-color: #D7CCBA;
+    background-color: #d7ccba;
     border-radius: 999px;
 }
 
 .pm-match-progress-fill {
     height: 100%;
-
     background-color: #087599;
     border-radius: 999px;
-
     transition: width 0.2s ease;
 }
-
 
 /* Match information notices */
 
 .pm-match-notice {
     padding: 1rem;
-
-    background-color: #EBE0CE;
-    color: #34322E;
-
-    border-left: 4px solid #B84912;
+    background-color: #ebe0ce;
+    color: #34322e;
+    border-left: 4px solid #b84912;
     border-radius: 0.5rem;
-
     font-size: 0.9375rem;
     line-height: 1.6;
 }
 
 .pm-match-notice-confirmed {
-    background-color: #DDEBDD;
-    color: #365B36;
-    border-left-color: #365B36;
+    background-color: #ddebdd;
+    color: #365b36;
+    border-left-color: #365b36;
 }
 
 .pm-match-notice-cancelled {
-    background-color: #E4DFD6;
-    color: #625B50;
-    border-left-color: #625B50;
+    background-color: #e4dfd6;
+    color: #625b50;
+    border-left-color: #625b50;
 }
-
 
 /* Small-screen adjustments */
 
 @media (max-width: 480px) {
-
     .pm-match-date {
         min-width: 64px;
         padding: 0.75rem 0.5rem;
@@ -902,13 +879,10 @@ button {
     .pm-player-response {
         font-size: 0.75rem;
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .pm-match-progress-fill {
         transition: none;
     }
-
 }
