@@ -1,6 +1,6 @@
 import { createClient } from "./supabase/server";
 
-import type { MatchPlayer, MatchCandidate } from "@/types/match";
+import type { MatchPlayer, MatchCandidate, VisibleMatch } from "@/types/match";
 import type { AvailabilitySlot, AvailabilityRow } from "@/types/availability";
 
 // Retrieve all eligible players
@@ -96,4 +96,39 @@ export async function createProposedMatch(
     }
 
     return data;
+}
+
+// Retrieve matches visible to the current user
+export async function getVisibleMatches(): Promise<VisibleMatch[]> {
+    const supabase = await createClient();
+
+    const { data, error } = await supabase.rpc(
+        "get_visible_matches"
+    );
+
+    if (error) throw error;
+
+    return (data ?? []) as VisibleMatch[];
+}
+
+// Retrieve one match visible to the current user
+export async function getVisibleMatch( matchId: string ): Promise<VisibleMatch | null> {
+
+    // Reject invalid UUIDs before quering the database
+    const validId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(matchId);
+
+    if (!validId) return null;
+
+    const supabase = await createClient();
+
+    const { data, error } = await supabase.rpc(
+        "get_visible_matches",
+        { p_match_id: matchId, }
+    );
+
+    if (error) throw error;
+
+    const matches = (data ?? []) as VisibleMatch[];
+
+    return matches[0] ?? null;
 }

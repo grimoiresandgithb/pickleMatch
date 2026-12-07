@@ -42,3 +42,22 @@ export interface MatchParticipant {
     response: MatchResponse;
     respondedAt: string | null;
 }
+
+// Participant information visible to fellow players
+export interface VisibleMatchParticipant {
+    userId: string;
+    displayName: string;
+    skillTier: string;
+    response: MatchResponse;
+    respondedAt: string | null;
+}
+
+// Match information used by the player interface
+export interface VisibleMatch {
+    id: string;
+    startAt: string;
+    endAt: string;
+    status: MatchStatus;
+    createdAt: string;
+    participants: VisibleMatchParticipant[];
+}
