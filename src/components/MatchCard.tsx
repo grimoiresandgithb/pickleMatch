@@ -1,4 +1,5 @@
 import Link from "next/link";
+import MatchResponseForm from "./MatchResponseForm";
 import type { VisibleMatch } from "@/types/match";
 import { formatMatchDate, formatMatchTimeRange, getMatchDateParts, getMatchStatusLabel, getResponseLabel, getPlayerInitials } from "@/lib/match-utils";
 
@@ -7,10 +8,11 @@ interface MatchCardProps {
     currentUserId: string;
     now: number;
     showDetailsLink?: boolean;
+    showResponseControls?: boolean;
 }
 
 export default function MatchCard({
-    match, currentUserId, now, showDetailsLink = true,
+    match, currentUserId, now, showDetailsLink = true, showResponseControls = true,
 }: MatchCardProps) {
 
     const dateParts = getMatchDateParts(match.startAt);
@@ -25,6 +27,7 @@ export default function MatchCard({
             : 0;
 
     const currentParticipant = match.participants.find(player => player.userId === currentUserId);
+    const isExpired = match.status === "pending" && new Date(match.startAt).getTime() <= now;
 
     const awaitingResponse =
         match.status === "pending" &&
@@ -68,8 +71,8 @@ export default function MatchCard({
                         {formatMatchTimeRange(match.startAt, match.endAt)}
                     </p>
 
-                    <span className={`pm-match-status pm-match-status-${match.status}`}>
-                        {getMatchStatusLabel(match.status)}
+                    <span className={`pm-match-status pm-match-status-${isExpired ? "cancelled" : match.status}`}>
+                        {isExpired ? "Proposal expired" : getMatchStatusLabel(match.status)}
                     </span>
                 </div>
             </div>
@@ -146,32 +149,73 @@ export default function MatchCard({
                 </div>
             </div>
 
-            {/* Contextual match information */}
-            {awaitingResponse && (
-                <div className="pm-match-notice">
-                    Your response is needed before this match can be confirmed 
+            {/* Player response controls */}
+            {showResponseControls && awaitingResponse && (
+                <div className="pm-match-notice space-y-4">
+
+                    <p className="text-muted">
+                        This match will be confirmed once all four players accept.
+                    </p>
+
+                    <MatchResponseForm
+                        key={match.id}
+                        matchId={match.id}
+                    />
+
                 </div>
             )}
 
+            {/* Player has accepted but match is still pending */}
+            {match.status === "pending" && 
+                new Date(match.startAt).getTime() > now &&
+                currentParticipant?.response === "accepted" && (
+                    <div className="pm-match-notice pm-match-notice-confirmed">
+
+                        <p className="font-semibold">
+                            You&apos;re in!
+                        </p>
+
+                        <p className="mt-1">
+                            We&apos;re waiting for the remaining players to respond.
+                        </p>
+                    </div>
+                )}
+
+            {/* Confirmed match */}
             {match.status === "confirmed" && (
                 <div className="pm-match-notice pm-match-notice-confirmed">
-                    Everyone has accepted. See you on the court!
+                    Everyone has accepted. See you on the court! 
                 </div>
             )}
 
+            {/* Match requires administrator review */}
             {match.status === "needs_attention" && (
-                <div className="pm-match-notice">
-                    This match needs to be reviewed by the court organizer.
+                <div className="pm-match-noice">
+                    {currentParticipant?.response === "declined"
+                        ? "Your current response has been saved. The organizer will review this match."
+                        : "A player is unable to attend. The court organizer will review this match."
+                    }
                 </div>
             )}
 
+            {/* Cancelled match */}
             {match.status === "cancelled" && (
                 <div className="pm-match-notice pm-match-notice-cancelled">
-                    This match has been cancelled.
+                    This match has been cancelled 
                 </div>
             )}
 
-            {showDetailsLink && (
+            {/* Expired proposal */}
+            {match.status === "pending" && 
+                new Date(match.startAt).getTime() <= now && (
+                    <div className="pm-match-notice pm-match-notice-cancelled">
+                        The scheduled start time has passed.
+                        This proposal is not longer accepting responses.
+                    </div>
+                )}
+
+            {/* Details are available after confirmation */}
+            {showDetailsLink && match.status === "confirmed" && (
                 <Link
                     href={`/matches/${match.id}`}
                     className="btn btn-primary w-full"

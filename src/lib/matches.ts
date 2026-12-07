@@ -1,6 +1,6 @@
 import { createClient } from "./supabase/server";
 
-import type { MatchPlayer, MatchCandidate, VisibleMatch } from "@/types/match";
+import type { MatchPlayer, MatchCandidate, VisibleMatch, MatchResponse, MatchStatus } from "@/types/match";
 import type { AvailabilitySlot, AvailabilityRow } from "@/types/availability";
 
 // Retrieve all eligible players
@@ -131,4 +131,32 @@ export async function getVisibleMatch( matchId: string ): Promise<VisibleMatch |
     const matches = (data ?? []) as VisibleMatch[];
 
     return matches[0] ?? null;
+}
+
+// Submit the authenticated player's match response
+export async function respondToMatch(
+    matchId: string, response: Exclude<MatchResponse, "pending">
+): Promise<MatchStatus> {
+
+    const supabase = await createClient();
+
+    const { data, error } = await supabase.rpc(
+        "respond_to_match",
+        {
+            p_match_id: matchId,
+            p_response: response,
+        }
+    );
+
+    if (error) throw error;
+
+    if (
+        data !== "pending" &&
+        data !== "confirmed" &&
+        data !== "needs_attention"
+    ) {
+        throw new Error("Invalid match status returned.");
+    }
+
+    return data;
 }

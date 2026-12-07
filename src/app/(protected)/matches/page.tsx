@@ -151,7 +151,7 @@ export default async function MatchesPage() {
                 </h2>
 
                 {previousMatches.length > 0 ? (
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                    <div className="grid grid-cols-1 gap-5">
 
                         {previousMatches.map(match => (
                             <MatchCard
