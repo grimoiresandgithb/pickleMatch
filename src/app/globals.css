@@ -981,3 +981,20 @@ button {
     }
 
 }
+
+/* ========================================
+   Member Dashboard
+======================================== */
+
+.pm-dashboard-alert {
+    background-color: #f4e6c9;
+    border: 1px solid #cbb17f;
+}
+
+.pm-dashboard-invitation {
+    background-color: #f8f2e7;
+    color: #34322e;
+    border: 1px solid #cbb17f;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+}
