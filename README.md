@@ -10,8 +10,8 @@ Developed as an individual final project for Web Development II in the Bachelor 
 
 ## Live Application
 
-- **Deployed application:** (https://pickle-match-amber.vercel.app/)
-- **GitHub repository:** https://github.com/grimoiresandgithb/pickleMatch
+- **Deployed application:** [Launch PickleMatch](https://pickle-match-amber.vercel.app/)
+- **GitHub repository:** [View source code](https://github.com/grimoiresandgithb/pickleMatch)
 - **Developer:** Alyssa DaCosta
 
 ## 1. Project Overview
@@ -284,11 +284,11 @@ The interface is designed to support users with varying levels of technical fami
 
 Clone the repository:
 
-    git clone INSERT_GITHUB_REPOSITORY_URL
+    git clone https://github.com/grimoiresandgithb/pickleMatch.git
 
 Navigate to the project directory:
 
-    cd PickleMatch
+    cd pickleMatch
 
 Install dependencies:
 
