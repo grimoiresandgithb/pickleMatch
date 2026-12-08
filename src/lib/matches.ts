@@ -160,3 +160,17 @@ export async function respondToMatch(
 
     return data;
 }
+
+// Cancel a match through the secure database function
+export async function cancelMatch( matchId: string ): Promise<void> {
+
+    const supabase = await createClient();
+
+    const { data, error } = await supabase.rpc("cancel_match", { p_match_id: matchId, });
+
+    if (error) throw error;
+
+    if (data !== "cancelled") {
+        throw new Error("The match could not be cancelled.");
+    }
+}
