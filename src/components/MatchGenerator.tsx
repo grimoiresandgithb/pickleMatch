@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/MatchGenerator.tsx
+ *
+ * This component provides the administrator's match generation form.
+ * It receives the minimum valid date and accepts the selected date as input.
+ * It submits a scheduling request to the match generation API.
+ * It distinguishes created matches, no-match results and errors while refreshing successful results.
+ * The output is an interactive date selection and match generation interface.
+ */
+
 "use client";
 
 import { useState } from "react";

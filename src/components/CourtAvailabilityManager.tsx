@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/CourtAvailabilityManager.tsx
+ *
+ * This component manages the court's weekly opening hours.
+ * It receives the initial seven-day schedule and accepts administrator edits.
+ * It validates opening windows and calculates the total weekly opening time.
+ * It submits schedule changes to the API and displays validation or reservation conflicts.
+ * The output is an interactive weekly timeline and opening hours editor.
+ */
+
 "use client";
 
 import { useState } from "react";

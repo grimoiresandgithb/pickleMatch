@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/availability-utils.ts
+ *
+ * This module contains shared availability utilities.
+ * It accepts weekday values and time strings used by scheduling interfaces.
+ * It supports validation, time conversion, duration calculations and formatting.
+ * The utilities allow related scheduling code to use consistent representations.
+ * The output consists of validated values, calculated durations or formatted scheduling information.
+ */
+
 import type { AvailabilitySlot, DayOfWeek } from "@/types/availability";
 
 export const MIN_AVAILABILITY_MINUTES = 30;

@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/api/profile/route.ts
+ *
+ * This route handles retrieval and updates of player profiles.
+ * It receives authenticated requests and profile details for updates.
+ * It validates submitted information and associates operations with the current user.
+ * It delegates persistence to the profile helper and handles errors.
+ * The output is a JSON profile result or an appropriate HTTP error response.
+ */
+
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/authorization";
 import { getPlayerProfile, savePlayerProfile } from "@/lib/profiles";

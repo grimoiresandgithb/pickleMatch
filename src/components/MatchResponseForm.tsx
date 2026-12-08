@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/MatchResponseForm.tsx
+ *
+ * This component provides acceptance and decline controls for match invitations.
+ * It receives the identifier of the proposed match.
+ * It manages response selection, decline confirmation and submission state.
+ * It sends the response to the API and handles feedback and data refresh.
+ * The output is an interactive invitation response interface.
+ */
+
 "use client";
 
 import { useState } from "react";

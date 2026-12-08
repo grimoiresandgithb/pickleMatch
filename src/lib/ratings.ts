@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/ratings.ts
+ *
+ * This module defines shared player skill rating logic.
+ * It receives numerical ratings or uses the application's self-assessment categories.
+ * It applies rating bounds and determines the corresponding playing skill tier.
+ * It provides consistent rating representations for profile and matching features.
+ * The output is validated or formatted skill rating information.
+ */
+
 export const MIN_RATING = 2.0;
 export const MAX_RATING = 8.0;
 

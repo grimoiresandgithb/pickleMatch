@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/api/admin/matches/[id]/cancel/route.ts
+ *
+ * This route handles administrator requests to cancel a reservation.
+ * It receives the match identifier and authenticated request context.
+ * It verifies administrator permissions and validates the identifier.
+ * It delegates cancellation to the secure database operation and translates errors.
+ * The output is a JSON confirmation or an appropriate HTTP error response.
+ */
+
 import { getCurrentUser } from "@/lib/authorization";
 import { cancelMatch } from "@/lib/matches";
 import { NextResponse } from "next/server";

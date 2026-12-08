@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(public)/login/page.tsx
+ *
+ * This page provides the login interface.
+ * It accepts the credentials entered by a visitor.
+ * It uses the application's authentication flow to attempt sign-in.
+ * It communicates the result and directs authenticated users toward protected functionality.
+ * The output is a login form with appropriate navigation and feedback.
+ */
+
 "use client";
 
 import { useState } from "react";

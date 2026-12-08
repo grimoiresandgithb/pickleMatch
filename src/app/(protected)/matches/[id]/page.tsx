@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(protected)/matches/[id]/page.tsx
+ *
+ * This page displays an individual match.
+ * It receives a match identifier from the route and uses the authenticated session.
+ * It retrieves the match only when the user is permitted to view it.
+ * It prepares the match information and appropriate navigation for the detail interface.
+ * The output is a protected match detail page or a not-found response.
+ */
+
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/authorization";

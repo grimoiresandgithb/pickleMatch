@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(protected)/matches/page.tsx
+ *
+ * This page displays the player's match collection.
+ * It retrieves matches visible to the authenticated user.
+ * It separates relevant upcoming reservations from historical records using status and time.
+ * It prepares invitation and confirmation information for the match cards.
+ * The output is an organized view of matches and their current responses.
+ */
+
 import Link from "next/link";
 
 import { requireUser } from "@/lib/authorization";

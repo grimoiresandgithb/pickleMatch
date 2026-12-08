@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/matchmaking.ts
+ *
+ * This module implements the PickleMatch matchmaking algorithm.
+ * It receives eligible players, their weekly availability, the selected weekday and optional court hours.
+ * It evaluates groups of four players based on skill compatibility and overlapping availability.
+ * It ranks valid one-hour match candidates according to skill compatibility and scheduling time.
+ * The output is an ordered collection of candidate matches.
+ */
+
 import type { MatchPlayer, MatchCandidate } from "@/types/match";
 import { timeToMinutes } from "./availability-utils";
 import type { CourtAvailability } from "@/types/court";

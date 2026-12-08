@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/MatchCard.tsx
+ *
+ * This component displays match information for a player.
+ * It receives the match, current user identifier, current time and display options.
+ * It calculates confirmation progress and determines the player's available response actions.
+ * It presents the date, participant responses, status and relevant navigation.
+ * The output is a reusable match card with contextual controls.
+ */
+
 import Link from "next/link";
 import MatchResponseForm from "./MatchResponseForm";
 import type { VisibleMatch } from "@/types/match";

@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/PlayerProfileForm.tsx
+ *
+ * This component supports player profile creation and editing.
+ * It accepts profile details and skill rating information entered by the player.
+ * It manages form state and validates the relevant profile inputs.
+ * It submits changes through the profile workflow and displays operation feedback.
+ * The output is an interactive form for maintaining player information.
+ */
+
 "use client";
 
 import {

@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(protected)/profile/page.tsx
+ *
+ * This page provides access to player profile management.
+ * It uses the authenticated user and their profile information as inputs.
+ * It prepares the profile editing interface for the current player.
+ * It supports the display of personal details and playing ability through the profile form.
+ * The output is a protected page for reviewing or maintaining player information.
+ */
+
 import { requireUser } from "@/lib/authorization";
 import PlayerProfileForm from "@/components/PlayerProfileForm"; 
 

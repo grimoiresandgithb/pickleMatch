@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/profiles.ts
+ *
+ * This module handles player profile data operations.
+ * It receives player identifiers and profile information from authenticated workflows.
+ * It performs relevant Supabase queries and updates for player records.
+ * It maps database values into application profile structures and communicates errors.
+ * The output is profile data or the result of a persistence operation.
+ */
+
 import { createClient } from "./supabase/server";
 
 import type { PlayerProfile, ProfileInput, ProfileRow } from "@/types/profile";

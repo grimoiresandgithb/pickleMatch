@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/matches.ts
+ *
+ * This module handles server-side match data and operations.
+ * It receives authenticated context, match identifiers, candidate data and player responses as appropriate.
+ * It retrieves eligible players and visible matches through Supabase.
+ * It delegates creation, response and cancellation operations to secure database functions.
+ * The output is application match data or the result of a database operation.
+ */
+
 import { createClient } from "./supabase/server";
 
 import type { MatchPlayer, MatchCandidate, VisibleMatch, MatchResponse, MatchStatus } from "@/types/match";

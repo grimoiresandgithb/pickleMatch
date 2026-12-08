@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/supabase/proxy.ts
+ *
+ * This module supports Supabase session handling during request processing.
+ * It receives the request and its authentication cookie context.
+ * It coordinates Supabase session checks and cookie handling within the proxy workflow.
+ * It supports consistent authentication state for subsequent application processing.
+ * The output is the response produced by the session-handling workflow.
+ */
+
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 

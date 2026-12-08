@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(public)/register/page.tsx
+ *
+ * This page provides the account registration interface.
+ * It receives the registration information entered by a visitor.
+ * It uses the authentication flow to request a new account.
+ * It communicates registration results and appropriate next steps.
+ * The output is a public registration form with user feedback.
+ */
+
 "use client";
 
 import { useState } from "react";

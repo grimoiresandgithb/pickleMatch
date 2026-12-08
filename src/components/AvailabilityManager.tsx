@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/AvailabilityManager.tsx
+ *
+ * This component manages a player's recurring weekly availability.
+ * It uses existing availability records and user-entered schedule changes as inputs.
+ * It maintains editing state and validates scheduling information before requesting updates.
+ * It presents weekly timelines, management controls and operation feedback.
+ * The output is an interactive interface for maintaining player availability.
+ */
+
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";

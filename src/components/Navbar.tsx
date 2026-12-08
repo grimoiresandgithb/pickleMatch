@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/Navbar.tsx
+ *
+ * This component provides shared public navigation.
+ * It uses the application's branding and public navigation destinations as inputs.
+ * It organizes links to the relevant public pages.
+ * It maintains consistent navigation across the pages that render it.
+ * The output is a reusable navigation bar.
+ */
+
 import Link from "next/link";
 import Logo from "./Logo";
 

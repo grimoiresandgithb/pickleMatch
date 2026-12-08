@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/court-availability.ts
+ *
+ * This module handles retrieval and persistence of court opening hours.
+ * It receives the weekly schedule when an administrator requests an update.
+ * It maps database column names and time values to the application representation.
+ * It delegates schedule updates to the secure Supabase database function.
+ * The output is normalized court availability or the result of the save operation.
+ */
+
 import { createClient } from "@/lib/supabase/server";
 
 import type {

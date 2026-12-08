@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(protected)/dashboard/page.tsx
+ *
+ * This page provides the personalized member dashboard.
+ * It uses the authenticated user's profile, availability and visible matches as inputs.
+ * It filters invitations and match updates and selects the next confirmed game.
+ * It summarizes the player's skill level and available weekdays.
+ * The output presents relevant actions and navigation to the player's features.
+ */
+
 import Link from "next/link";
 
 import { redirect } from "next/navigation";

@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(protected)/admin/page.tsx
+ *
+ * This page presents the court management dashboard.
+ * It requires an administrator session and retrieves eligible players, matches and court hours.
+ * It separates reservations into active, attention and historical groups using their status and time.
+ * It calculates summary counts and supplies data to management components.
+ * The output is an authenticated interface for scheduling and reviewing reservations.
+ */
+
 import { requireAdmin } from "@/lib/authorization";
 import { getCourtAvailability } from "@/lib/court-availability";
 import CourtAvailabilityManager from "@/components/CourtAvailabilityManager";

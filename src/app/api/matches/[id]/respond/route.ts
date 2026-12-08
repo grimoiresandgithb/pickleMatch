@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/api/matches/[id]/respond/route.ts
+ *
+ * This route handles responses to proposed matches.
+ * It receives a match identifier, an acceptance or decline and authenticated user context.
+ * It validates the input and delegates the response to the secure database function.
+ * It translates invalid, unauthorized or outdated response attempts into suitable errors.
+ * The output is a JSON result describing the updated match status or an error.
+ */
+
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/authorization";
 import { respondToMatch } from "@/lib/matches";

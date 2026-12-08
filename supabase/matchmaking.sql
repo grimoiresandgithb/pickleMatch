@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/matchmaking.sql
+--
+-- This script establishes the database structures for match reservations.
+-- It defines match and participant records, status values and relationships.
+-- It configures access policies and helper functions for administrator and participant visibility.
+-- It applies database constraints to prevent overlapping active court reservations.
+-- The output is the database foundation for matchmaking and reservation management.
+
 begin;
 
 -- ============================

@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/(public)/page.tsx
+ *
+ * This page introduces PickleMatch to public visitors.
+ * It uses application branding and explanatory content as its inputs.
+ * It communicates the purpose of the application and its main benefits.
+ * It provides navigation toward account registration and sign-in.
+ * The output is the public landing page.
+ */
+
 import Link from "next/link";
 import RetroPaddle from "@/components/RetroPaddle";
 

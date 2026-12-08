@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/types/match.ts
+ *
+ * This file defines data structures for matchmaking and reservations.
+ * It describes player data, match candidates, match records and participant responses.
+ * It establishes the supported match status and response values.
+ * The declarations provide shared contracts for matchmaking, database and interface code.
+ * The output is TypeScript type information for match-related functionality.
+ */
+
 import type { AvailabilitySlot } from "./availability";
 
 export type MatchStatus =

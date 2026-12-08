@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/types/court.ts
+ *
+ * This file defines the court availability data structures.
+ * It describes weekday, open status and opening and closing time values.
+ * It distinguishes the application's representation from database column naming.
+ * The declarations support consistent data transfer between court management modules.
+ * The output is TypeScript type information for court scheduling.
+ */
+
 import type { DayOfWeek } from "./availability";
 
 export interface CourtAvailability {

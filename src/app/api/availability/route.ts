@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/api/availability/route.ts
+ *
+ * This route handles player availability requests.
+ * It receives authenticated requests and availability details or identifiers as applicable.
+ * It validates scheduling inputs and restricts operations to the current player.
+ * It delegates database operations to the availability helper and handles conflicts.
+ * The output is a JSON result or an appropriate HTTP error response.
+ */
+
 import { NextResponse } from "next/server";
 
 import { getCurrentUser } from "@/lib/authorization";

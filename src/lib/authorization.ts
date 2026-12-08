@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/authorization.ts
+ *
+ * This module resolves authenticated users and their application roles.
+ * It retrieves the current Supabase user and associated role information.
+ * It validates the role and constructs the application's current user representation.
+ * Its access helpers redirect unauthenticated users or users without administrator permissions.
+ * The output is current user data or an enforced access decision.
+ */
+
 import { createClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 

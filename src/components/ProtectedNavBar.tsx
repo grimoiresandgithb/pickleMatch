@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/ProtectedNavBar.tsx
+ *
+ * This component provides navigation for authenticated users.
+ * It uses the current user's identity and role as inputs.
+ * It presents navigation appropriate to the authenticated application experience.
+ * It supports access to relevant player or administrator features and sign-out.
+ * The output is a reusable protected navigation bar.
+ */
+
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import type { UserRole } from "@/types/user";

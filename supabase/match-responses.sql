@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/match-responses.sql
+--
+-- This script defines the secure player response operation.
+-- The function receives a match identifier and an acceptance or decline.
+-- It verifies membership, locks the match record and validates the response state.
+-- It records the response and recalculates match status based on the participant responses.
+-- The output is the updated match status or an error when the response is not permitted.
+
 begin;
 
 create or replace function public.respond_to_match(

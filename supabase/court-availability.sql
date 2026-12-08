@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/court-availability.sql
+--
+-- This script establishes recurring weekly court opening hours.
+-- It defines seven weekday records, validation constraints and initial demonstration hours.
+-- It configures administrator access and secure schedule updates.
+-- It enforces court opening hours on reservations and protects existing bookings from conflicting changes.
+-- The output is the database schema and operations supporting court availability.
+
 begin;
 
 -- ========================================

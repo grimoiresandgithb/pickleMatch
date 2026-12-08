@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/api/admin/matches/generate/route.ts
+ *
+ * This route handles requests to generate a proposed match.
+ * It receives a selected date and authenticated administrator context.
+ * It validates the date and retrieves eligible players and court hours.
+ * It evaluates ranked candidates and attempts to reserve an available time through the database.
+ * The output is a JSON match result, a no-match message or an appropriate error.
+ */
+
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/authorization";
 import { getEligiblePlayers, createProposedMatch } from "@/lib/matches";

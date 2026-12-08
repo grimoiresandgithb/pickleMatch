@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/remove-presentation-data.sql
+--
+-- This script removes designated demonstration records before real-world use.
+-- It identifies the specified demonstration accounts and their associated matches.
+-- It checks for reservations containing non-demo players and aborts if such a conflict exists.
+-- It removes eligible demonstration records while preserving unrelated users and application structures.
+-- The output is a cleaned demonstration dataset or an error if the safety check fails.
+
 -- WARNING:
 -- Run only when ready to remove all demonstration data.
 

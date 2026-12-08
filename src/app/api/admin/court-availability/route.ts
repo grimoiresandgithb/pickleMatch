@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/api/admin/court-availability/route.ts
+ *
+ * This route handles retrieval and updates of court opening hours.
+ * It receives authenticated requests and weekly schedule data for updates.
+ * It checks administrator authorization and validates the seven weekday records.
+ * It delegates persistence to the court availability helper and handles reservation conflicts.
+ * The output is a JSON response containing schedule data or an appropriate error.
+ */
+
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/authorization";
 import { getCourtAvailability, saveCourtAvailability } from "@/lib/court-availability";

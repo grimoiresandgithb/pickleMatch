@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/CancelMatchButton.tsx
+ *
+ * This component provides a reservation cancellation control.
+ * It receives the identifier of the selected match.
+ * It requests explicit confirmation before submitting the cancellation to the API.
+ * It handles pending requests, success and error feedback and refreshes the page data.
+ * The output is an interactive cancellation interface.
+ */
+
 "use client";
 
 import { useState } from "react";

@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/schema.sql
+--
+-- This script establishes the core PickleMatch database schema.
+-- It defines application roles, player profiles and recurring availability records.
+-- It configures relationships, validation rules and access policies for those records.
+-- It provides the database foundation used by authenticated player workflows.
+-- The output is the initial relational schema and associated security configuration.
+
 -- ========================================
 -- PickleMatch Database Schema
 -- ========================================

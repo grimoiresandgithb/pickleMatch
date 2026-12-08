@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/match-management.sql
+--
+-- This script defines the secure match cancellation operation.
+-- The function receives the identifier of the reservation to cancel.
+-- It verifies administrator access and locks the match record before checking its status and time.
+-- It marks eligible reservations as cancelled while retaining participant history.
+-- The output is the cancelled status or an error when cancellation is not permitted.
+
 begin;
 
 -- Secure administrator match cancellation

@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/app/globals.css
+ *
+ * This stylesheet defines the shared PickleMatch visual design.
+ * Its inputs are the class names and HTML elements rendered by application pages and components.
+ * It applies typography, colors, spacing and reusable interface styles.
+ * Responsive rules adapt relevant layouts to different screen widths.
+ * The output is a consistent visual presentation across the application.
+ */
+
 @import "tailwindcss";
 
 /* ========================================

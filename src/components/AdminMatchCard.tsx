@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/components/AdminMatchCard.tsx
+ *
+ * This component displays a reservation for court administrators.
+ * It receives visible match data and the current time.
+ * It calculates confirmation progress and determines whether cancellation is available.
+ * It presents participant responses, reservation status and management controls.
+ * The output is a reusable administrator match card.
+ */
+
 import Link from "next/link";
 import type { VisibleMatch } from "@/types/match";
 import { formatMatchDate, formatMatchTimeRange, getMatchDateParts, getMatchStatusLabel, getResponseLabel } from "@/lib/match-utils";

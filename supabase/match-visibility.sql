@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/match-visibility.sql
+--
+-- This script defines the secure visible match retrieval function.
+-- The function receives an optional match identifier and uses the authenticated user context.
+-- It restricts results to administrators or participants in the relevant matches.
+-- It assembles match details and limited participant information into JSON without exposing private profile fields.
+-- The output is a chronologically ordered JSON array of visible matches.
+
 CREATE OR REPLACE FUNCTION public.get_visible_matches(p_match_id uuid DEFAULT NULL::uuid)
  RETURNS jsonb
  LANGUAGE plpgsql

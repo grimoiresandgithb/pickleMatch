@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/availability.ts
+ *
+ * This module handles persistence of player availability.
+ * It receives player identifiers and schedule information from application workflows.
+ * It performs the relevant authenticated Supabase queries and mutations.
+ * It maps database records to application data and communicates operation errors.
+ * The output is availability data or the result of a requested scheduling operation.
+ */
+
 import { createClient } from "./supabase/server";
 import type { AvailabilitySlot, AvailabilityInput, AvailabilityRow } from "@/types/availability";
 import { sortAvailability } from "./availability-utils";

@@ -1,3 +1,15 @@
+-- Project: PickleMatch
+-- Author: Alyssa DaCosta
+-- Date: December 8, 2026
+-- Course: Web Development II
+-- File: supabase/create-match.sql
+--
+-- This script defines the secure proposed match creation function.
+-- The function receives a match date, start time and four player identifiers.
+-- It checks administrator access, player eligibility, rating compatibility and shared availability.
+-- It creates the match and its participant records as one transactional operation.
+-- The output is a new match identifier or a database error when a scheduling rule fails.
+
 begin;
 
 create or replace function public.create_proposed_match(

@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: src/lib/match-utils.ts
+ *
+ * This module contains shared match presentation utilities.
+ * It receives match timestamps, statuses, responses and player names.
+ * It formats dates and times in the court's local time zone.
+ * It converts status values to readable labels and derives display information.
+ * The output consists of reusable values for match-related interfaces.
+ */
+
 import type { MatchStatus, MatchResponse } from "@/types/match";
 
 export const MATCH_TIMEZONE = "America/Edmonton";

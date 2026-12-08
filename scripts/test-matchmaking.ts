@@ -1,3 +1,17 @@
+/**
+ * Project: PickleMatch
+ * Author: Alyssa DaCosta
+ * Date: December 8, 2026
+ * Course: Web Development II
+ * File: scripts/test-matchmaking.ts
+ *
+ * This script exercises the matchmaking engine using controlled player schedules and ratings.
+ * Its inputs are synthetic player fixtures, weekday selections and court hours.
+ * It runs candidate generation against normal cases and scheduling edge cases.
+ * Assertions compare the results with the expected candidate counts and times.
+ * The script reports passing cases or fails when an assertion is not satisfied.
+ */
+
 import assert from "node:assert/strict";
 
 import { generateMatchCandidates } from "../src/lib/matchmaking";
